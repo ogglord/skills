@@ -41,6 +41,8 @@ Then spawn a sub-agent with a fresh context window to walk the codebase. Don't f
 
 Apply the **deletion test** to anything you suspect is shallow: would deleting it concentrate complexity, or just move it? A "yes, concentrates" is the signal you want.
 
+For a wide scan, spawn several explorers in one message, each with a fresh context window, split by area. Where the repo's agent docs cap how many sub-agents run at once, that cap is the number. Give each its scope, the `codebase-design` vocabulary and the questions above, and ask for friction with file paths, not for refactors.
+
 ### 2. Present candidates as an HTML report
 
 Write a self-contained HTML file to the OS temp directory so nothing lands in the repo. Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/architecture-review-<timestamp>.html` so each run gets a fresh file. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
@@ -57,6 +59,8 @@ For each candidate, render a card with:
 - **Benefits**: explained in terms of locality and leverage, and how tests would improve
 - **Before / After diagram**: side-by-side, custom-drawn, illustrating the shallowness and the deepening
 - **Recommendation strength**: one of `Strong`, `Worth exploring`, `Speculative`, rendered as a badge
+
+Tag each card with the dependency category of what the candidate touches (the categories are in the `codebase-design` skill's DEEPENING.md), and name the tests on the shallow modules that the deepening would delete.
 
 End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
 

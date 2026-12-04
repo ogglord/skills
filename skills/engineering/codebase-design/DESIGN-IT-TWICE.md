@@ -37,6 +37,12 @@ Each sub-agent outputs:
 4. Dependency strategy and adapters (see [DEEPENING.md](DEEPENING.md))
 5. Trade-offs: where leverage is high, where it's thin
 
+Have each write the interface in the repo's own language, and add a sixth output: the tests that would sit at the interface.
+
+Where the repo's agent docs cap how many sub-agents run at once, spawn that many and let the rest wait for one to report.
+
+**In a T3 Code session** (its `delegate_task` tool exists, perhaps deferred), give each design to a different model, so the designs differ in more than their constraint: call `orchestrator_capabilities` once, then one `delegate_task` per model (`role: "design"`, `mode: "async"`, shared checkout, told to write no files). Follow each task's `next` and don't poll. With only one provider there, use native sub-agents as above. Don't switch to a model the user didn't ask for when one is unavailable: say so.
+
 ### 3. Present and compare
 
 Present designs sequentially so the user can absorb each one, then compare them in prose. Contrast by **depth** (leverage at the interface), **locality** (where change concentrates), and **seam placement**.

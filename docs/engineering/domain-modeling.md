@@ -26,6 +26,8 @@ None up front. The skill writes into two places and creates both lazily:
 - **`GLOSSARY.md`** at the repo root. The skill creates it when you settle the first term. In a repo with a `GLOSSARY-MAP.md` at the root, terms go into the per-context `GLOSSARY.md` the map points at instead.
 - **`docs/adr/`**. The skill creates it with the first ADR that clears the bar.
 
+Existing files win over that layout. Where the repo's agent docs (`AGENTS.md`, `CLAUDE.md`, `docs/agents/domain.md`) name other files as the glossary or the record of decisions, the skill writes there and creates neither of the two above. Where those files already have entries, new ones take the same form.
+
 Nothing needs to exist before you start, and the skill creates nothing in advance.
 
 ## Two artifacts, two bars

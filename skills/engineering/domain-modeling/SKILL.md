@@ -39,6 +39,8 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 
 Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
 
+Existing files win over this layout and over the format files below. Where the repo's agent docs (`AGENTS.md`, `CLAUDE.md`, `docs/agents/domain.md`) name other files as its glossary or its record of decisions, those are the files: write there, and do not create `GLOSSARY.md` or `docs/adr/` beside them. Where a glossary or a record of decisions already has entries, write new ones in the form those have.
+
 ## During the session
 
 ### Challenge against the glossary

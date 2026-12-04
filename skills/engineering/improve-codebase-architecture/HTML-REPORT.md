@@ -2,6 +2,39 @@
 
 The architectural review is rendered as a single self-contained HTML file in the OS temp directory. Tailwind and Mermaid both come from CDNs. Mermaid handles graph-shaped diagrams reliably; hand-built divs and inline SVG handle the more editorial visuals (mass diagrams, cross-sections). Mix the two: don't lean on Mermaid for everything, it'll start to look generic.
 
+## In T3 Code
+
+The report is shown inline in the thread by `html_render`, in a frame 728px wide on the thread's own background, dark or light. Everything below still holds (cards, diagram patterns, tone) with these changes:
+
+- **No CDN scripts.** Mermaid renders after the frame is measured, so its diagrams come out blank (tested 2026-12-03). Draw every diagram with divs and inline SVG. Style with one inline `<style>`, not Tailwind.
+- **No page chrome.** No background, border, outer card or side padding on `html`, `body` or the outer element, and no `vh` units or `height: 100%` on them. A box that needs its own background gets `background: var(--card)`, 16px padding and `border-radius: var(--radius)`.
+- **Theme variables, not fixed colours**: `--foreground`, `--muted-foreground`, `--card`, `--border` for the schematic; `--destructive` for leakage, `--warning` for an ADR callout and "Worth exploring", `--success` for "Strong", `--muted` for "Speculative"; `--primary` for the deep module; `--font-mono` for file lists.
+- **Width**: before and after sit side by side in a two-column grid of fluid widths, each about 340px, and stack under 600px. Keep each diagram about 260px tall, as a fixed pixel height.
+- **Order**: the top recommendation comes first, not last: the user picks from a dialog right after and may not scroll.
+- **Showing it**: write the file, `html_preview` it by path, look at the PNG (a blank or clipped diagram is fixed before it is shown), then `html_render` with the `contentHeight` the preview gave and the title "Architecture review".
+
+```html
+<!doctype html>
+<meta charset="utf-8" />
+<title>Architecture review</title>
+<style>
+  article { border-top: 1px solid var(--border); padding: 24px 0; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .diagram { background: var(--card); border-radius: var(--radius); padding: 16px; height: 260px; }
+  .module { border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .module.deep { border: 3px solid var(--primary); }
+  .seam { stroke: var(--muted-foreground); stroke-dasharray: 4 4; }
+  .leak { stroke: var(--destructive); }
+  .files { font-family: var(--font-mono); font-size: 13px; }
+</style>
+<header>...</header>
+<section id="top-recommendation">...</section>
+<section id="candidates">...</section>
+```
+
+The scaffold below is for everywhere else.
+
 ## Scaffold
 
 ```html

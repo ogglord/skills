@@ -12,6 +12,13 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
 - The domain language in `GLOSSARY.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command should not re-litigate.
+- So does any other record the repo's agent docs (`AGENTS.md`, `CLAUDE.md`, `docs/agents/domain.md`) name as settled, such as a constitution or a list of review invariants. Treat those like ADRs throughout, and follow whatever else those docs say about running this command there.
+
+## Harness notes
+
+- **Where an `AskUserQuestion` tool exists** (Claude Code has one), every question to the user goes through it: they may see only the dialog, not the text before it.
+- **In Claude Code**, the exploring sub-agent is the general-purpose type, not Explore, which locates code but does not judge it.
+- **In a T3 Code session** (its `html_preview`, `html_render` and `delegate_task` tools exist; they may be deferred, so load them by name), sub-agents run in the foreground through the native Agent tool. One that must run in the background, or on another provider's model, is a `delegate_task`, never a background Agent. The report is shown inline with `html_preview` then `html_render`, in the T3 form of [HTML-REPORT.md](HTML-REPORT.md). Never start a server for it.
 
 ## Process
 
@@ -40,6 +47,8 @@ Write a self-contained HTML file to the OS temp directory so nothing lands in th
 
 The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams where a graph/flow/sequence reliably communicates the structure. Mix Mermaid with hand-crafted CSS/SVG visuals: use Mermaid when relationships are graph-shaped (call graphs, dependencies, sequences), and hand-built divs/SVG when you want something more editorial (mass diagrams, cross-sections, collapse animations). Each candidate gets a **before/after visualisation**. Be visual.
 
+Three cases change that. When the session has its own scratchpad directory, that is `<tmpdir>`. On a host with no desktop there is nothing to open, so only the absolute path helps. In T3 Code, show the report inline instead of opening it, and use neither CDN: inline CSS on the theme variables and hand-built divs/SVG only.
+
 For each candidate, render a card with:
 
 - **Files**: which files/modules are involved
@@ -55,9 +64,13 @@ End the report with a **Top recommendation** section: which candidate you'd tack
 
 **ADR conflicts**: if a candidate contradicts an existing ADR, only surface it when the friction is real enough to warrant revisiting the ADR. Mark it clearly in the card (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_). Don't list every theoretical refactor an ADR forbids.
 
+A conflict with any other settled record the agent docs name is handled the same way: name the record in the callout, and say so when reopening it takes more than a new ADR (an amendment to a constitution, say).
+
 See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
 
 Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
+
+Through `AskUserQuestion`, that is one option per candidate: the top recommendation first and marked "(Recommended)", the label its title and the description its one-sentence problem. With more than four candidates, offer the four strongest; the rest are reachable through "Other".
 
 ### 3. Grilling loop
 

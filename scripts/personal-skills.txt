@@ -1,0 +1,18 @@
+# The skills scripts/install-personal.sh links into the user-level skill
+# directories. One skill name per line; the script finds its bucket.
+# Everything else under skills/ stays in the repo, uninstalled, so that
+# upstream merges stay clean. See FORK.md.
+
+grilling
+grill-me
+grill-with-docs
+domain-modeling
+codebase-design
+improve-codebase-architecture
+to-spec
+setup-matt-pocock-skills
+diagnosing-bugs
+tdd
+prototype
+research
+writing-for-agents

@@ -5,7 +5,7 @@ A personal fork of [mattpocock/skills](https://github.com/mattpocock/skills) (MI
 ## What differs from upstream
 
 - [scripts/personal-skills.txt](./scripts/personal-skills.txt): the skills this fork installs.
-- [scripts/install-personal.sh](./scripts/install-personal.sh): links them into `~/.claude/skills` and `~/.agents/skills`.
+- [scripts/install-personal.sh](./scripts/install-personal.sh): links them into `~/.claude/skills`, `~/.agents/skills` and, where Antigravity is installed, `~/.gemini/config/skills`.
 - [grilling](./skills/productivity/grilling/SKILL.md): where the harness has an `AskUserQuestion` tool, rounds and the closing confirmation go through it. The prose format stays as the fallback.
 - [improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md): honours settled records beyond ADRs when the repo's agent docs name them, writes the report to the session's scratchpad when there is one, and shows it inline in T3 Code (see [HTML-REPORT.md](./skills/engineering/improve-codebase-architecture/HTML-REPORT.md)). A wide scan uses several explorers, and each card carries its dependency category and the tests the deepening would delete.
 - [codebase-design](./skills/engineering/codebase-design/DESIGN-IT-TWICE.md): "design it twice" writes interfaces in the repo's own language, asks for the tests at the interface, respects a cap on concurrent sub-agents, and in T3 Code gives each design to a different model.

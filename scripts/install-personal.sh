@@ -4,7 +4,9 @@ set -euo pipefail
 # Installs this fork's picked skills at user level, for every harness on the
 # machine that reads one of these directories:
 #   - ~/.claude/skills: Claude Code
-#   - ~/.agents/skills: Antigravity CLI, Codex and other Agent Skills harnesses
+#   - ~/.agents/skills: OpenCode, Codex and other Agent Skills harnesses
+#   - ~/.gemini/config/skills: Antigravity CLI, which does not read
+#     ~/.agents/skills. Only where ~/.gemini/config exists.
 #
 # Each entry is a symlink into this checkout, so `git pull` here updates the
 # installed skills. The picked set is scripts/personal-skills.txt.
@@ -21,6 +23,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd -P)"
 LIST="$REPO/scripts/personal-skills.txt"
 DESTS=("$HOME/.claude/skills" "$HOME/.agents/skills")
+[ -d "$HOME/.gemini/config" ] && DESTS+=("$HOME/.gemini/config/skills")
 
 dry_run=false
 uninstall=false
